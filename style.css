@@ -1,0 +1,254 @@
+/* Fishbowl: large type, high contrast, one thing at a time. */
+
+:root {
+  --scale: 1;
+  --radius: 14px;
+  --gap: 1rem;
+  color-scheme: dark light;
+}
+
+/* Dark is the default: less glare. */
+:root,
+:root[data-theme="dark"] {
+  --bg: #111111;
+  --surface: #1e1e1e;
+  --text: #f7f7f7;
+  --muted: #d0d0d0;
+  --line: #8a8a8a;
+  --accent: #ffd23f;
+  --on-accent: #111111;
+  --good: #7ee08a;
+  --focus: #6cc4ff;
+}
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f1f1f1;
+  --text: #0d0d0d;
+  --muted: #333333;
+  --line: #5c5c5c;
+  --accent: #0b3d91;
+  --on-accent: #ffffff;
+  --good: #0a6b1f;
+  --focus: #b3006b;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="auto"] {
+    --bg: #ffffff;
+    --surface: #f1f1f1;
+    --text: #0d0d0d;
+    --muted: #333333;
+    --line: #5c5c5c;
+    --accent: #0b3d91;
+    --on-accent: #ffffff;
+    --good: #0a6b1f;
+    --focus: #b3006b;
+  }
+}
+
+/* Follow the phone's own text size setting on iPhone. */
+@supports (font: -apple-system-body) {
+  html { font: -apple-system-body; }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: calc(1.3rem * var(--scale));
+  line-height: 1.45;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+           max(1.5rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+h1, h2 { line-height: 1.2; margin: 0; }
+h1 { font-size: 1.6em; }
+h2 { font-size: 1.2em; }
+h1:focus { outline: none; }
+p { margin: 0; }
+
+.muted { color: var(--muted); }
+.loading { font-size: 1.2em; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── Buttons ───────────────────────────────────────────── */
+
+button, .btn {
+  font: inherit;
+  font-weight: 650;
+  min-height: 3.25em;
+  width: 100%;
+  padding: 0.6em 1em;
+  border-radius: var(--radius);
+  border: 3px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+  touch-action: manipulation;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+button.big { font-size: 1.15em; min-height: 3.6em; }
+
+button:disabled { opacity: 0.45; cursor: default; }
+
+button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+}
+
+button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.row { display: flex; gap: 0.75rem; }
+.row > * { flex: 1; }
+.stack { display: flex; flex-direction: column; gap: 0.75rem; }
+
+/* Home menu buttons: title + short description. */
+.menu-btn { text-align: left; padding: 1em; }
+.menu-btn .t { display: block; font-size: 1.15em; }
+.menu-btn .d { display: block; font-weight: 400; color: inherit; opacity: 0.9; margin-top: 0.2em; }
+
+.back { width: auto; min-height: 2.75em; align-self: flex-start; }
+
+/* ── Cards ─────────────────────────────────────────────── */
+
+.card {
+  background: var(--surface);
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25em 1.1em;
+}
+
+.question {
+  font-size: 1.5em;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.turn {
+  font-size: 1.2em;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+:root[data-theme="light"] .turn { color: var(--accent); }
+
+.points { font-weight: 650; margin-top: 0.6em; }
+
+.progress { font-weight: 650; }
+
+/* Scoreboard */
+.scores { display: flex; gap: 0.75rem; }
+.score {
+  flex: 1;
+  background: var(--surface);
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.5em 0.75em;
+}
+.score .name { display: block; font-weight: 650; overflow-wrap: anywhere; }
+.score .num { display: block; font-size: 1.8em; font-weight: 800; line-height: 1.1; }
+
+.winner { font-size: 1.4em; font-weight: 800; }
+
+/* How-to */
+details {
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.5em 1em;
+}
+summary { font-weight: 700; cursor: pointer; min-height: 2.5em; display: flex; align-items: center; }
+details ol { margin: 0.5em 0 0.5em; padding-left: 1.3em; }
+details li { margin-bottom: 0.4em; }
+
+/* Forms */
+label { font-weight: 650; display: block; margin-bottom: 0.3em; }
+input[type="text"], input[type="password"] {
+  font: inherit;
+  width: 100%;
+  min-height: 2.8em;
+  padding: 0.4em 0.7em;
+  border-radius: var(--radius);
+  border: 3px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-weight: 650; margin-bottom: 0.4em; padding: 0; }
+
+.error {
+  border: 3px solid #ff6b6b;
+  border-radius: var(--radius);
+  padding: 0.75em 1em;
+  font-weight: 650;
+}
+
+.notice { border-left: 6px solid var(--accent); padding-left: 0.75em; }
+
+hr { border: 0; border-top: 2px solid var(--line); width: 100%; margin: 0.5em 0; }
+
+[hidden] { display: none !important; }
+
+/* ── Fishbowl ──────────────────────────────────────────── */
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.person { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-weight: 650; }
+.person span { overflow-wrap: anywhere; }
+.remove { width: auto; }
+
+.turnbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.clock {
+  font-size: 3.4em;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+/* Last 10 seconds: inverted block, so it doesn't rely on colour alone. */
+.clock.low { background: var(--text); color: var(--bg); padding: 0 0.25em; border-radius: var(--radius); }
+
+.wordbox {
+  height: 42vh;
+  height: 42dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.word { max-width: 100%; font-weight: 800; line-height: 1.1; text-align: center; }
+button.huge { font-size: 1.6em; min-height: 3.2em; }
+.row > button { padding-left: 0.3em; padding-right: 0.3em; }
